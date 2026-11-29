@@ -1,10 +1,11 @@
+//IDK man, these are in the source for taking a fodler as input.
 const express = require('express');
 const multer = require('multer');
 const cors = require('cors');
-const crypto = require('crypto');
 const fs = require('fs');
 const path = require('node:path');
 
+//Express, aka NodeJS, which represents the app itself, as a server
 const app = express();
 app.use(cors());
 
@@ -12,19 +13,21 @@ app.use(cors());
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
+    //Safety, if username is not present, give them something at least
     const rawUser = req.headers['x-username'] || 'anonymous';
 
+    //Again safety, some keyboard keys can't be turned into folder names, so remove 
     const safeUser = path.basename(String(rawUser)).replace(/[^a-zA-Z0-9_-]/g, '_');
     const uploadPath = path.join('uploads', safeUser);
 
+    //Make path if not found
     fs.mkdirSync(uploadPath, { recursive: true });
     cb(null, uploadPath);
   },
   filename: function (req, file, cb) {
-    crypto.randomBytes(16, function (err, raw) {
-      if (err) return cb(err);
-      cb(null, file.fieldname + '-' + raw.toString('hex') + path.extname(file.originalname));
-    });
+    //Get filename and store file in it
+    const name = path.basename(file.originalname || 'file');
+    cb(null, name || 'file');
   },
 });
 
