@@ -1,0 +1,23 @@
+{
+  "name": "19300finalproject",
+  "version": "1.0.0",
+  "description": "This isn't a new problem, but something that I've wanted to do, and is helpful personally. For testing web apps, I would usually use my computer, but after that they are never going anywhere. I wan't to be able to publish apps, and have a domain of my own to publish many games and such.",
+  "homepage": "https://github.com/ZackW6/19300FinalProject#readme",
+  "bugs": {
+    "url": "https://github.com/ZackW6/19300FinalProject/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZackW6/19300FinalProject.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "multer": "^2.5.0"
+  }
+}
