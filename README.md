@@ -16,6 +16,7 @@ I will probably use an ubuntu server, with cloudflare domain. I will probably ha
 (**Not Urgent**,
 **Important**)
 **Schedule**
+- [X] * Complex user sent code runs, aka many html and js files working together
 - [ ] * A good GUI for sending and managing the website
 - [ ] * User specific logins and safety
 - [ ] * Capacity for more than just html, js, as why have a server with no backend
