@@ -2,9 +2,23 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Start HTTP Server",
+      "label": "Start Frontend",
       "type": "shell",
       "command": "cd website; & python -m http.server 8080",
+    }, 
+    {
+      "label": "Start Backend",
+      "type": "shell",
+      "command": "cd website/server; & node server.js",
+    },
+    {
+      "label": "Start Server",
+      "dependsOn": [
+        "Start Frontend",
+        "Start Backend"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
     }
   ]
 }
